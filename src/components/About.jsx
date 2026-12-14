@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FiCpu, FiAward, FiTarget, FiCodesandbox } from 'react-icons/fi';
 

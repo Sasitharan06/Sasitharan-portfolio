@@ -45,7 +45,7 @@
 
 /* Custom Base Configurations */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 body {
   background-color: var(--color-cyber-bg);

@@ -1,37 +1,42 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { FiHexagon, FiActivity, FiCpu, FiTrendingUp } from 'react-icons/fi';
+import { FiHexagon } from 'react-icons/fi';
 
 const achievements = [
   {
-    value: "300+",
-    label: "LeetCode Solved",
-    detail: "Data structures & algorithms optimization",
+    value: "RANK #1",
+    label: "SkillRack College Topper",
+    detail: "Secured Rank 1 on SkillRack among students at Sri Eshwar College of Engineering",
     color: "#00f0ff"
   },
   {
-    value: "1300+",
-    label: "SkillRack Solved",
-    detail: "Extensive logic & competitive puzzles",
-    color: "#9d00ff"
-  },
-  {
-    value: "4",
-    label: "Hackathons Participated",
-    detail: "Collaborative prototype builds under time constraints",
-    color: "#ff007f"
+    value: "TOP",
+    label: "Highest HSC Cut-off (2024)",
+    detail: "Achieved Highest HSC Cut-off (2024) at Thiagarajar Model Higher Secondary School",
+    color: "#e2e8f0"
   },
   {
     value: "1st",
-    label: "Winner Position",
-    detail: "Top place in technical solution design",
+    label: "Hackathon Winner",
+    detail: "Won 1 Hackathon among 4+ national-level hackathon participations",
     color: "#00ffcc"
   },
   {
-    value: "TOP",
-    label: "Highest HSC Cutoff",
-    detail: "Ranked #1 in school district for board metrics",
-    color: "#e2e8f0"
+    value: "2x",
+    label: "Hackathon Finalist",
+    detail: "Secured Finalist positions in 2 Hackathons at the national level",
+    color: "#ff007f"
+  },
+  {
+    value: "440+",
+    label: "LeetCode Solved",
+    detail: "Contest Rating: 1798 | Data structures & algorithms optimization",
+    color: "#ffa116"
+  },
+  {
+    value: "1350+",
+    label: "SkillRack Solved",
+    detail: "405 Bronzes & 7+ certificates in competitive programming",
+    color: "#9d00ff"
   }
 ];
 

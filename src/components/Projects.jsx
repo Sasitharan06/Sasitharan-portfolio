@@ -1,55 +1,79 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiExternalLink, FiCpu, FiCompass, FiTerminal } from 'react-icons/fi';
+import { FiGithub, FiExternalLink, FiTerminal } from 'react-icons/fi';
 
 const projects = [
   {
     id: 1,
-    title: "INNOVAID",
-    subtitle: "AI-Powered Medical Assistance & Healthcare Platform",
-    tech: ["React", "Firebase", "Node.js", "Tailwind CSS"],
-    features: ["Healthcare assistant", "Real-time updates", "Medical analytics", "User dashboard"],
-    github: "https://github.com/Selvaprakash-V/INNOVAID",
-    demo: "https://github.com/Selvaprakash-V/INNOVAID",
+    title: "StepIn Lab",
+    subtitle: "AI-powered 3D workspace for 3D asset generation and spatial analysis.",
+    tech: ["React.js", "Three.js", "Python", "FastAPI"],
+    features: [
+      "Automated mesh reconstruction & texture synthesis",
+      "Real-time 3D viewport rendering",
+      "Interactive model annotation & depth visualization",
+      "3D format conversion tools"
+    ],
+    github: "https://github.com/Sasitharan06",
+    demo: "",
     image: "/innovaid.png",
     accent: "#00f0ff",
-    specName: "SYS_INNOVAID"
+    specName: "SYS_STEPIN_LAB",
+    period: "AUG 2026"
   },
   {
     id: 2,
-    title: "AI Face Attendance System",
-    subtitle: "Secure Real-time Facial Validation & Attendance",
-    tech: ["Python", "OpenCV", "SQLite", "Tkinter"],
-    features: ["Face recognition", "Attendance tracking", "Spoof detection", "Reports & Analytics"],
-    github: "https://github.com/sasitharan140806/facerecoginition",
-    demo: "https://github.com/sasitharan140806/facerecoginition",
-    image: "/face_attendance.png",
+    title: "AI Research Hub",
+    subtitle: "Full-stack research assistant for automated academic literature analysis.",
+    tech: ["React.js", "Node.js", "Express", "MongoDB", "Gemini API"],
+    features: [
+      "RAG pipeline with automated PDF parsing",
+      "Document indexing & semantic search",
+      "AI-powered summarization & citation support",
+      "Comparative literature analysis & benchmark matrix"
+    ],
+    github: "https://github.com/Sasitharan06",
+    demo: "",
+    image: "/waste_segregation.png",
     accent: "#9d00ff",
-    specName: "SYS_FACIAL_RECOG"
+    specName: "SYS_AI_RESEARCH",
+    period: "JUN 2026"
   },
   {
     id: 3,
-    title: "Smart Waste Segregation",
-    subtitle: "Real-time AI Recycling & Environmental Control",
-    tech: ["TensorFlow", "OpenCV", "Streamlit", "Python"],
-    features: ["Waste classification", "Real-time prediction", "Sustainability support", "IoT integration"],
-    github: "https://github.com/Sasitharan06/smart-segregation-system-software",
-    demo: "https://github.com/Sasitharan06/smart-segregation-system-software",
-    image: "/waste_segregation.png",
-    accent: "#ff007f",
-    specName: "SYS_WASTE_CLASSIFY"
-  },
-  {
-    id: 4,
     title: "English Learning Web App",
-    subtitle: "Interactive Pronunciation & Vocabulary Tutor",
+    subtitle: "Interactive platform for speaking, reading, listening, and communication skills.",
     tech: ["React", "Tailwind CSS", "Web Speech API", "Express"],
-    features: ["Speaking practice", "Interactive learning", "Progress tracking", "Live speech validation"],
-    github: "", // Empty as requested "not repo link ok"
+    features: [
+      "Intuitive learning modules & quizzes",
+      "Vocabulary exercises & real-time practice sessions",
+      "Clean, responsive, distraction-free UI",
+      "Accessible English proficiency tracking"
+    ],
+    github: "",
     demo: "https://leaning-english-easy.onrender.com/",
     image: "/english_learning.png",
     accent: "#00ffcc",
-    specName: "SYS_LANG_PRACTICE"
+    specName: "SYS_LANG_PRACTICE",
+    period: "APR 2026"
+  },
+  {
+    id: 4,
+    title: "Live Face Attendance Tracking System",
+    subtitle: "Real-time AI-powered multi-user attendance management & spoof detection.",
+    tech: ["Python", "OpenCV", "Face Recognition", "SQLite"],
+    features: [
+      "Facial detection & multi-user recognition",
+      "Spoof detection & automatic attendance logging",
+      "User-friendly GUI interface",
+      "Timestamped attendance reports & analytics"
+    ],
+    github: "https://github.com/sasitharan140806/facerecoginition",
+    demo: "",
+    image: "/face_attendance.png",
+    accent: "#ff007f",
+    specName: "SYS_FACIAL_RECOG",
+    period: "APR 2025"
   }
 ];
 
@@ -76,11 +100,15 @@ export default function Projects() {
           {/* Projects Left List (Holographic Cards) */}
           <div className="lg:col-span-6 space-y-4 font-mono">
             <span className="text-[10px] text-cyber-muted tracking-wider block">PROJECT_INDEX:</span>
-            {projects.map((proj) => {
+            {projects.map((proj, idx) => {
               const isSelected = selectedProject.id === proj.id;
               return (
-                <div
+                <motion.div
                   key={proj.id}
+                  initial={{ opacity: 0, x: -24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => setSelectedProject(proj)}
                   className={`cursor-pointer p-4 border transition-all duration-300 relative rounded-lg group ${
                     isSelected 
@@ -95,7 +123,7 @@ export default function Projects() {
                   {/* Top tag */}
                   <div className="flex justify-between items-center text-[9px] mb-2">
                     <span style={{ color: proj.accent }}>{proj.specName}</span>
-                    <span className="text-cyber-muted uppercase font-bold">VER_2.4.0</span>
+                    <span className="text-cyber-muted uppercase font-bold">{proj.period || 'VER_2.4.0'}</span>
                   </div>
 
                   <h3 className="text-base font-bold text-white font-orbitron">{proj.title}</h3>
@@ -111,13 +139,19 @@ export default function Projects() {
                       <span className="text-[9px] px-1.5 py-0.5 text-cyber-muted">+ {proj.tech.length - 3} more</span>
                     )}
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
 
           {/* Project Details Panel (Mission Spec Screen) */}
-          <div className="lg:col-span-6 font-mono">
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 font-mono"
+          >
             <div className="glass-panel cyber-corner p-6 h-full flex flex-col justify-between relative min-h-[400px]">
               {/* Scanline grid inside details */}
               <div className="absolute inset-0 scanlines opacity-5 pointer-events-none"></div>
@@ -218,7 +252,7 @@ export default function Projects() {
               </div>
 
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </div>

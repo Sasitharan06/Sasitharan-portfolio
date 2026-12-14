@@ -1,6 +1,5 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import emailjs from '@emailjs/browser';
 import { FiSend, FiTerminal, FiRadio } from 'react-icons/fi';
 
 export default function Contact() {
@@ -83,7 +82,13 @@ export default function Contact() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
           
           {/* Left panel: Form */}
-          <div className="md:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-7"
+          >
             <form 
               ref={formRef}
               onSubmit={handleSubmit}
@@ -154,10 +159,16 @@ export default function Contact() {
                 <span>{isSending ? "TRANSMITTING..." : "SEND_TRANSMISSION"}</span>
               </button>
             </form>
-          </div>
+          </motion.div>
 
           {/* Right panel: Terminal Feedback */}
-          <div className="md:col-span-5 flex flex-col">
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="md:col-span-5 flex flex-col"
+          >
             <div className="glass-panel-purple cyber-corner p-6 flex flex-col justify-between flex-grow min-h-[250px] relative">
               
               <div>
@@ -187,7 +198,7 @@ export default function Contact() {
               </div>
 
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </div>

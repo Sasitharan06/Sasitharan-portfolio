@@ -1,11 +1,10 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Stars, OrbitControls, Float } from '@react-three/drei';
+import { useRef, useEffect, useMemo } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Stars, Float } from '@react-three/drei';
 import * as THREE from 'three';
 
 // Custom component to tilt the camera based on mouse movement
 function ParallaxHandler() {
-  const { camera } = useThree();
   const mouse = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -17,11 +16,11 @@ function ParallaxHandler() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  useFrame(() => {
+  useFrame((state) => {
     // Smooth camera tilt
-    camera.position.x += (mouse.current.x * 2 - camera.position.x) * 0.05;
-    camera.position.y += (-mouse.current.y * 2 - camera.position.y) * 0.05;
-    camera.lookAt(0, 0, 0);
+    state.camera.position.x += (mouse.current.x * 2 - state.camera.position.x) * 0.05;
+    state.camera.position.y += (-mouse.current.y * 2 - state.camera.position.y) * 0.05;
+    state.camera.lookAt(0, 0, 0);
   });
 
   return null;
@@ -49,7 +48,7 @@ function HologramEarth() {
     { pos: [0.6, -1.4, 1.2], label: "MERN Dev Lab", color: "#9d00ff" }
   ];
 
-  const texture = React.useMemo(() => {
+  const texture = useMemo(() => {
     return new THREE.TextureLoader().load('https://unpkg.com/three-globe/example/img/earth-dark.jpg');
   }, []);
 
@@ -164,6 +163,21 @@ function Satellites() {
   );
 }
 
+const PARTICLE_COUNT = 350;
+const PARTICLE_POSITIONS = (() => {
+  const arr = new Float32Array(PARTICLE_COUNT * 3);
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const radius = 5 + Math.random() * 8;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos((Math.random() * 2) - 1);
+
+    arr[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+    arr[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+    arr[i * 3 + 2] = radius * Math.cos(phi);
+  }
+  return arr;
+})();
+
 // Nebula Starfield
 function ParticleField() {
   const particlesRef = useRef();
@@ -174,27 +188,12 @@ function ParticleField() {
     }
   });
 
-  const count = 350;
-  const positions = React.useMemo(() => {
-    const arr = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const radius = 5 + Math.random() * 8;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos((Math.random() * 2) - 1);
-      
-      arr[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-      arr[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-      arr[i * 3 + 2] = radius * Math.cos(phi);
-    }
-    return arr;
-  }, []);
-
   return (
     <points ref={particlesRef}>
       <bufferGeometry>
         <bufferAttribute 
           attach="attributes-position"
-          args={[positions, 3]}
+          args={[PARTICLE_POSITIONS, 3]}
         />
       </bufferGeometry>
       <pointsMaterial 

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { FiMenu, FiX, FiActivity } from 'react-icons/fi';
+import { scrollToSection } from '../utils/smoothScroll';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,16 +12,15 @@ export default function Navbar() {
     { name: "PROJECTS", target: "#projects" },
     { name: "RECORDS", target: "#achievements" },
     { name: "TIMELINE", target: "#experience" },
+    { name: "PROFILES", target: "#profiles" },
+    { name: "CERTS", target: "#certifications" },
     { name: "CONTACT", target: "#contact" }
   ];
 
   const handleScroll = (e, target) => {
     e.preventDefault();
     setIsOpen(false);
-    const element = document.querySelector(target);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToSection(target);
   };
 
   return (

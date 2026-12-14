@@ -1,42 +1,42 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiCpu, FiGlobe, FiServer, FiSettings, FiActivity } from 'react-icons/fi';
 
 const categories = [
   {
-    id: "ai",
-    name: "AI & ML",
-    icon: FiCpu,
-    color: "#00f0ff", // cyan
-    skills: ["TensorFlow", "Scikit Learn", "OpenCV", "Pandas", "NumPy"]
-  },
-  {
     id: "programming",
     name: "Programming",
     icon: FiActivity,
     color: "#9d00ff", // purple
-    skills: ["Python", "C++", "C", "Java", "SQL"]
+    skills: ["C", "C++", "Python", "Java", "JavaScript", "MySQL", "DSA", "DBMS"]
   },
   {
-    id: "frontend",
-    name: "Frontend",
+    id: "web",
+    name: "Frontend & Backend",
     icon: FiGlobe,
     color: "#ff007f", // pink
-    skills: ["React", "Next.js", "HTML", "CSS", "Tailwind"]
+    skills: ["React", "HTML", "Next.js", "Node.js", "Express.js", "FastAPI"]
   },
   {
-    id: "backend",
-    name: "Backend",
-    icon: FiServer,
-    color: "#0072ff", // blue
-    skills: ["Node.js", "FastAPI", "Express"]
+    id: "libraries",
+    name: "AI & Libraries",
+    icon: FiCpu,
+    color: "#00f0ff", // cyan
+    skills: ["Pandas", "NumPy", "Matplotlib", "TensorFlow"]
   },
   {
     id: "tools",
-    name: "Tools",
+    name: "Tools & Cloud",
     icon: FiSettings,
     color: "#00ffcc", // green/teal
-    skills: ["Git", "GitHub", "VS Code", "Kaggle", "MongoDB"]
+    skills: ["Git", "GitHub", "VS Code", "Netlify", "Kaggle", "Google Colab", "Power BI", "Canva", "AWS", "Render"]
+  },
+  {
+    id: "soft",
+    name: "Core & Soft Skills",
+    icon: FiServer,
+    color: "#0072ff", // blue
+    skills: ["REST APIs", "Authentication", "System Design", "Problem Solving", "Communication", "Team Worker"]
   }
 ];
 
@@ -70,12 +70,16 @@ export default function Skills() {
           {/* Left panel: Category selector */}
           <div className="lg:col-span-4 space-y-3 font-mono">
             <span className="text-[10px] text-cyber-muted tracking-wider block mb-2">SELECT CORE SECTOR:</span>
-            {categories.map((cat) => {
+            {categories.map((cat, idx) => {
               const Icon = cat.icon;
               const isSelected = activeCategory.id === cat.id;
               return (
-                <button
+                <motion.button
                   key={cat.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => handleCategoryChange(cat)}
                   className={`w-full text-left px-4 py-3 flex items-center justify-between border transition-all duration-300 rounded cyber-corner-sm cursor-pointer ${
                     isSelected 
@@ -90,7 +94,7 @@ export default function Skills() {
                   <span className="text-[9px] text-cyber-muted opacity-60">
                     {isSelected ? 'ACTIVE' : 'READY'}
                   </span>
-                </button>
+                </motion.button>
               );
             })}
           </div>

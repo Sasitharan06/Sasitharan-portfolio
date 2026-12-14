@@ -1,31 +1,38 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { FiAward, FiEye } from 'react-icons/fi';
 
 const certifications = [
   {
-    title: "Machine Learning Training",
-    issuer: "Internshala Trainings",
-    date: "2025",
-    id: "CERT_ML_8820",
-    url: "https://trainings.internshala.com/view_certificate/7mqoiwsn19k/bxzlc9zh4r9/",
+    title: "C++ Program: Beginners to Advance",
+    issuer: "Udemy",
+    date: "Apr 2026",
+    id: "CERT_CPP_2026",
+    url: "https://www.udemy.com/certificate/UC-a3fb5609-8ca3-43e9-81d5-653465bf1363/",
     accent: "#00f0ff"
   },
   {
-    title: "C Programming Certification",
-    issuer: "Great Learning",
-    date: "2024",
-    id: "CERT_C_2104",
-    url: "https://www.mygreatlearning.com/certificate/MAYDZELM?referrer_code=GLL2CDLP0SUOY",
+    title: "Machine Learning with AI",
+    issuer: "Internshala",
+    date: "Jan 2025",
+    id: "CERT_ML_2025",
+    url: "https://trainings.internshala.com/view_certificate/7mqoiwsn19k/bxzlc9zh4r9/",
     accent: "#9d00ff"
   },
   {
-    title: "C++ Programming Certification",
-    issuer: "Udemy",
-    date: "2024",
-    id: "CERT_CPP_7739",
-    url: "https://www.udemy.com/certificate/UC-a3fb5609-8ca3-43e9-81d5-653465bf1363/",
+    title: "Data Visualization using Power BI",
+    issuer: "Great Learning",
+    date: "Nov 2024",
+    id: "CERT_PBI_2024",
+    url: "",
     accent: "#ff007f"
+  },
+  {
+    title: "Basics in C",
+    issuer: "Great Learning",
+    date: "Nov 2024",
+    id: "CERT_C_2024",
+    url: "https://www.mygreatlearning.com/certificate/MAYDZELM?referrer_code=GLL2CDLP0SUOY",
+    accent: "#00ffcc"
   }
 ];
 
@@ -45,7 +52,7 @@ export default function Certifications() {
         </div>
 
         {/* Certificates Display */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {certifications.map((cert, idx) => (
             <motion.div
               key={idx}
@@ -77,16 +84,20 @@ export default function Certifications() {
               {/* Bottom detail and badge */}
               <div className="flex justify-between items-center text-[10px] pt-4 border-t border-slate-900">
                 <span className="text-cyber-muted">DATE: {cert.date}</span>
-                <a 
-                  href={cert.url} 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="flex items-center space-x-1 hover:underline cursor-pointer"
-                  style={{ color: cert.accent }}
-                >
-                  <FiEye className="w-3.5 h-3.5" />
-                  <span>VIEW_SYS</span>
-                </a>
+                {cert.url ? (
+                  <a 
+                    href={cert.url} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="flex items-center space-x-1 hover:underline cursor-pointer"
+                    style={{ color: cert.accent }}
+                  >
+                    <FiEye className="w-3.5 h-3.5" />
+                    <span>VIEW_SYS</span>
+                  </a>
+                ) : (
+                  <span className="text-emerald-400">VERIFIED</span>
+                )}
               </div>
             </motion.div>
           ))}

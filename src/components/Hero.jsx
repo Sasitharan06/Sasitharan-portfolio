@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiDownload, FiMail, FiCompass, FiEye } from 'react-icons/fi';
+import { scrollToSection } from '../utils/smoothScroll';
 
 export default function Hero() {
   const roles = [
@@ -16,14 +17,11 @@ export default function Hero() {
       setRoleIndex((prev) => (prev + 1) % roles.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [roles.length]);
 
   const handleScroll = (e, target) => {
     e.preventDefault();
-    const element = document.querySelector(target);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToSection(target);
   };
 
   const playHologramSpeech = () => {
@@ -110,9 +108,9 @@ export default function Hero() {
             </a>
             
             <a
-              href="/resume.pdf"
+              href="https://drive.google.com/file/d/1ylR0udsgijIjWR5iqZxIjB3KSBy0wA6r/view?usp=sharing"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto px-5 py-3 border border-cyber-purple/60 bg-cyber-purple/5 hover:bg-cyber-purple/20 text-cyber-purple hover:text-white transition-all duration-300 font-bold tracking-widest text-xs cyber-corner flex items-center justify-center space-x-2 shadow-neon-purple/10 cursor-pointer"
             >
               <FiEye className="w-4 h-4" />
@@ -120,8 +118,9 @@ export default function Hero() {
             </a>
             
             <a
-              href="/resume.pdf"
-              download="Sasi_Tharan_Resume.pdf"
+              href="https://drive.google.com/uc?export=download&id=1ylR0udsgijIjWR5iqZxIjB3KSBy0wA6r"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto px-5 py-3 border border-cyber-purple/60 bg-cyber-purple/10 hover:bg-cyber-purple/30 text-cyber-purple hover:text-white transition-all duration-300 font-bold tracking-widest text-xs cyber-corner flex items-center justify-center space-x-2 shadow-neon-purple/25 cursor-pointer"
             >
               <FiDownload className="w-4 h-4" />

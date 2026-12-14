@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 // Procedural audio generation using Web Audio API for cyberpunk sound effects
 const playSynthBeep = (freq, duration, type = 'sine') => {
@@ -45,15 +45,23 @@ const playBootSweep = () => {
 
     osc.start();
     osc.stop(ctx.currentTime + 1.2);
-  } catch (e) {}
+  } catch {
+    // Ignore audio context errors when autoplay is blocked
+  }
 };
 
 export default function LoadingScreen({ onFinish }) {
   const [progress, setProgress] = useState(0);
-  const [statusIndex, setStatusIndex] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [showStartButton, setShowStartButton] = useState(false);
   const [isPlayingVideo, setIsPlayingVideo] = useState(false);
+
+  const statusIndex =
+    progress < 25 ? 0 :
+    progress < 50 ? 1 :
+    progress < 75 ? 2 :
+    progress < 90 ? 3 :
+    progress < 100 ? 4 : 5;
+  const showStartButton = progress >= 100;
 
   const bootMessages = [
     "INITIALIZING AI CORE...",
@@ -77,9 +85,13 @@ export default function LoadingScreen({ onFinish }) {
         const diff = Math.floor(Math.random() * 5) + 2;
         const nextProgress = Math.min(prev + diff, 100);
         
-        // Sound beep on progress tick
-        if (soundEnabled && nextProgress % 10 < 3) {
-          playSynthBeep(440 + nextProgress * 4, 0.08, 'triangle');
+        // Sound beep on progress tick, or boot sweep on completion
+        if (soundEnabled) {
+          if (nextProgress === 100) {
+            playBootSweep();
+          } else if (nextProgress % 10 < 3) {
+            playSynthBeep(440 + nextProgress * 4, 0.08, 'triangle');
+          }
         }
 
         return nextProgress;
@@ -88,27 +100,6 @@ export default function LoadingScreen({ onFinish }) {
 
     return () => clearInterval(interval);
   }, [soundEnabled]);
-
-  useEffect(() => {
-    // Map progress range to status index
-    if (progress < 25) {
-      setStatusIndex(0);
-    } else if (progress < 50) {
-      setStatusIndex(1);
-    } else if (progress < 75) {
-      setStatusIndex(2);
-    } else if (progress < 90) {
-      setStatusIndex(3);
-    } else if (progress < 100) {
-      setStatusIndex(4);
-    } else {
-      setStatusIndex(5);
-      if (soundEnabled) {
-        playBootSweep();
-      }
-      setShowStartButton(true);
-    }
-  }, [progress, soundEnabled]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {

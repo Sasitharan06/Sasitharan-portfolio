@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FiCode, FiAward, FiGithub, FiLinkedin, FiCpu } from 'react-icons/fi';
 
@@ -28,18 +28,18 @@ export default function Profiles() {
       name: "LeetCode",
       icon: FiCode,
       url: "https://leetcode.com/u/sasitharan06/",
-      statName: "SOLVED",
-      statVal: "300+ Problems",
-      percentage: 75,
+      statName: "SOLVED / RATING",
+      statVal: "440+ | Rating: 1798",
+      percentage: 88,
       accent: "#ffa116"
     },
     {
       name: "SkillRack",
       icon: FiAward,
       url: "https://www.skillrack.com/faces/resume.xhtml?id=514535&key=1d965e1ef1de81321c6e92dce2dbe4646135733c",
-      statName: "RATING",
-      statVal: "1300+ CodeCredits",
-      percentage: 85,
+      statName: "SOLVED / BADGES",
+      statVal: "1350+ | 405 Bronzes",
+      percentage: 92,
       accent: "#00ffcc"
     },
     {
@@ -65,8 +65,8 @@ export default function Profiles() {
       icon: FiCpu,
       url: "https://www.hackerrank.com/profile/Sasi_tharan",
       statName: "STARS",
-      statVal: "Problem Solving",
-      percentage: 70,
+      statVal: "4★ SQL | 3★ C | 2★ C++",
+      percentage: 82,
       accent: "#2ec866"
     }
   ];

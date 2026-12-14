@@ -1,23 +1,34 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { FiCheckCircle, FiChevronRight, FiGrid } from 'react-icons/fi';
+import { FiCheckCircle, FiGrid } from 'react-icons/fi';
 
 const experiences = [
   {
-    role: "MERN Stack Development Intern",
-    company: "Development Lab",
-    period: "June 2025 - August 2025",
-    description: "Developed and maintained full-stack web applications, architecting performant API configurations and modular interface designs.",
+    role: "Gen AI on Cloud Intern",
+    company: "Gen AI on Cloud",
+    period: "Jun 2026",
+    description: "Built a RAG-based Research paper analyzer using LangChain, LangGraph, CrewAI, and Gemma to enable intelligent research paper retrieval, summarization, citation generation, and context-aware question answering through an interactive Gradio interface.",
     learnings: [
-      "React - Component hierarchies, state management, and custom hooks",
-      "Node.js - Non-blocking asynchronous event loop integrations",
-      "Express - REST API routing, request validation middleware",
-      "MongoDB - Document modeling, database performance, aggregation queries",
-      "REST APIs - Status codes, JSON structures, secure payloads",
-      "GitHub Workflow - Multi-developer branches, pull requests, merge dispute resolutions"
+      "LangChain & LangGraph - Multi-step RAG orchestration and agentic workflows",
+      "CrewAI - Collaborative multi-agent research analysis pipelines",
+      "Gemma - Context-aware LLM inference for paper summarization",
+      "Gradio - Interactive web interface for Q&A and citation generation"
+    ],
+    certificate: "",
+    accent: "#00f0ff"
+  },
+  {
+    role: "MERN Stack Development Intern",
+    company: "Infoziant",
+    period: "Dec 2025",
+    description: "Completed a MERN Stack Development Internship at Infoziant, gaining practical experience in full-stack web development. Constructed Online Movie Recommendations & Mobile Recharge web app using MongoDB, Express.js, React.js, and Node.js, implementing asset tracking, CRUD operations, and RESTful APIs. Built responsive user interfaces and integrated database management features.",
+    learnings: [
+      "React.js - Responsive user interfaces and component state management",
+      "Node.js & Express.js - RESTful APIs and backend routing",
+      "MongoDB - Database management, CRUD operations, and asset tracking",
+      "Full-Stack Integration - Online Movie Recommendations & Mobile Recharge app"
     ],
     certificate: "https://drive.google.com/file/d/1ABIuQ7M1vF1tXtm5-PiF2XPEELnsF7Gz/view?usp=drive_link",
-    accent: "#00f0ff"
+    accent: "#9d00ff"
   }
 ];
 
@@ -43,8 +54,8 @@ export default function Experience() {
               key={idx}
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: idx * 0.15, ease: [0.22, 1, 0.36, 1] }}
               className="relative"
             >
               {/* Timeline Orbiter Node */}

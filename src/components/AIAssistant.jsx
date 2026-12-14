@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { FiMessageSquare, FiX, FiCheckCircle } from 'react-icons/fi';
+import { useState } from 'react';
+import { FiX } from 'react-icons/fi';
 
 const playSynthBeep = (freq, duration) => {
   try {
@@ -15,7 +15,9 @@ const playSynthBeep = (freq, duration) => {
     gain.connect(ctx.destination);
     osc.start();
     osc.stop(ctx.currentTime + duration);
-  } catch (e) {}
+  } catch {
+    // Ignore audio context errors when autoplay is blocked
+  }
 };
 
 export default function AIAssistant() {
@@ -24,21 +26,21 @@ export default function AIAssistant() {
     "Welcome, human. Accessing mission profiles for Officer Sasi Tharan. Select a query option below or type a custom question."
   );
   const [inputValue, setInputValue] = useState("");
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [soundEnabled] = useState(true);
 
   const stats = [
     { label: "Designation", value: "B.Tech AI & DS Student" },
     { label: "Institution", value: "Sri Eshwar College of Engineering" },
     { label: "Core CGPA", value: "8.14 / 10" },
-    { label: "LeetCode Solutions", value: "300+ Solved" },
-    { label: "SkillRack Rating", value: "1300+ Solved" },
+    { label: "LeetCode", value: "440+ Solved (1798 Rating)" },
+    { label: "SkillRack", value: "1350+ Solved (Rank #1)" },
     { label: "Current Status", value: "Looking for Opportunities" },
   ];
 
   const dialogueOptions = [
-    { text: "Core Objectives", response: "Primary goal: Developing cutting-edge machine learning, computer vision, and full-stack solutions to solve complex real-world data issues." },
-    { text: "MERN Experience", response: "Completed full-stack internship. Proficient in designing secure REST APIs, React components, and optimized database models." },
-    { text: "Current Research", response: "Specializing in neural networks, computer vision based Face Attendance validation, and smart recycling automation systems." }
+    { text: "Core Objectives", response: "Primary goal: Building Gen AI, RAG pipelines, computer vision, and full-stack platforms to solve real-world engineering challenges." },
+    { text: "Internships", response: "Gen AI on Cloud Intern (Jun 2026) building a LangChain/LangGraph/CrewAI/Gemma RAG paper analyzer, and MERN Stack Intern at Infoziant (Dec 2025)." },
+    { text: "Top Projects", response: "StepIn Lab (AI 3D workspace with React, Three.js & FastAPI), AI Research Hub (Gemini RAG assistant), English Learning Web App, and Live Face Attendance." }
   ];
 
   const handleOpenToggle = () => {
@@ -59,13 +61,15 @@ export default function AIAssistant() {
     let response = "System query match failed. Try asking: 'about Sasi', 'projects', 'skills', or 'achievements'.";
 
     if (query.includes("about") || query.includes("sasi") || query.includes("who is") || query.includes("who are you")) {
-      response = "Officer Sasi Tharan is a B.Tech Artificial Intelligence & Data Science student at Sri Eshwar College of Engineering with an academic CGPA of 8.14. He builds advanced machine learning solutions and full-stack applications.";
+      response = "Officer Sasi Tharan is a B.Tech AI & Data Science student at Sri Eshwar College of Engineering (CGPA 8.14). He builds Gen AI / RAG systems, 3D web workspaces, and full-stack applications.";
     } else if (query.includes("project") || query.includes("built") || query.includes("what has sasi")) {
-      response = "Sasi has built key systems including: INNOVAID (AI medical assistant), AI Face Attendance System, Smart Waste Segregation, and the English Learning Web App. Check the PROJECT_DASHBOARD for specifications!";
+      response = "Sasi has built StepIn Lab (AI 3D workspace), AI Research Hub (Gemini RAG pipeline), English Learning Web App, and Live Face Attendance Tracking System. Check the PROJECT_DASHBOARD for specs!";
     } else if (query.includes("skill") || query.includes("language") || query.includes("tech") || query.includes("code")) {
-      response = "His technical capabilities include: Machine Learning (TensorFlow, OpenCV, Scikit-Learn), Python, SQL, React, Next.js, Express, FastAPI, and Node.js. Feel free to inspect the Skills Planetary System!";
+      response = "Skills include C, C++, Python, Java, JavaScript, MySQL, React, Next.js, Node.js, Express.js, FastAPI, TensorFlow, Pandas, NumPy, AWS, and System Design. Inspect the Skills Planetary System!";
     } else if (query.includes("achievement") || query.includes("hackathon") || query.includes("certificate") || query.includes("win")) {
-      response = "Sasi has won multiple hackathons, solved over 300+ LeetCode problems, has a 1300+ SkillRack rating, and holds key cloud/ML certifications.";
+      response = "Sasi is Rank #1 on SkillRack at his college (1350+ solved, 405 Bronzes), has 440+ LeetCode solved (1798 rating), won 1 Hackathon & reached 2 Finals, and holds Udemy, Internshala & Great Learning certs.";
+    } else if (query.includes("intern") || query.includes("experience") || query.includes("work")) {
+      response = "He completed a Gen AI on Cloud Internship (Jun 2026) building a LangChain/LangGraph/CrewAI/Gemma RAG analyzer, and a MERN Stack Internship at Infoziant (Dec 2025).";
     }
 
     setActiveMessage(response);
